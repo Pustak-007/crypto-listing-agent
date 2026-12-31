@@ -6,6 +6,7 @@ import csv
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -14,7 +15,7 @@ from pathlib import Path
 
 from . import checklists, memo, scoring
 from .http import HttpClient
-from .research import Research
+from .research import Research, check_coin_id
 
 
 def read_narrative(path: str | Path) -> tuple[str, str]:
@@ -26,19 +27,51 @@ def read_narrative(path: str | Path) -> tuple[str, str]:
     return re.sub(r"<!--.*?-->", "", text, flags=re.S).strip(), mode
 
 
+BACKENDS = ("auto", "api", "claude-code", "template")
+
+
+def resolve_backend(requested: str) -> str:
+    if requested != "auto":
+        return requested
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return "api"
+    return "claude-code" if shutil.which("claude") else "template"
+
+
+def run_llm(research: Research, backend: str, client=None, manual=None) -> tuple[str | None, str]:
+    """Return (narrative or None, mode label). Failures are printed and labelled."""
+    try:
+        if backend == "api":
+            if not (client or os.environ.get("ANTHROPIC_API_KEY")):
+                raise RuntimeError("ANTHROPIC_API_KEY is not set")
+            from . import agent
+            summary, model, calls = agent.run(research, client=client)
+            via = "Anthropic API"
+        else:
+            from . import claude_code
+            summary, model, calls = claude_code.run(research, manual=manual)
+            via = "Claude Code CLI with the user's own sign-in"
+    except Exception as exc:
+        reason = " ".join(f"{type(exc).__name__}: {exc}".split())[:400]
+        print(f"LLM agent failed (backend {backend}): {reason}\nUsing the deterministic template.",
+              file=sys.stderr)
+        return None, (f"DETERMINISTIC TEMPLATE (no LLM) - the LLM agent failed (backend: {backend}): {reason}")
+    return summary, f"LLM agent (backend: {backend}, {via}; model: {model}); tool calls: {', '.join(calls)}"
+
+
 def evaluate(research: Research, out_dir: Path, use_llm: bool = True, client=None,
-             narrative_file: str | Path | None = None) -> dict:
+             narrative_file: str | Path | None = None, backend: str = "auto", manual=None) -> dict:
     summary = mode = None
     if narrative_file:
         summary, mode = read_narrative(narrative_file)
-    elif use_llm and (client or os.environ.get("ANTHROPIC_API_KEY")):
-        from . import agent
-        try:
-            summary, model, calls = agent.run(research, client=client)
-            mode = f"LLM agent ({model}); tool calls: {', '.join(calls)}"
-        except Exception as exc:  # fall back, but say so in the memo
-            print(f"LLM agent failed ({type(exc).__name__}: {exc}); using template", file=sys.stderr)
-            mode = f"DETERMINISTIC TEMPLATE (no LLM) - the LLM agent failed: {type(exc).__name__}"
+    else:
+        chosen = "template" if not use_llm else "api" if client else resolve_backend(backend)
+        if chosen == "template":
+            why = ("--no-llm or --backend template" if not use_llm or backend == "template"
+                   else "no ANTHROPIC_API_KEY and no `claude` command")
+            mode = f"DETERMINISTIC TEMPLATE (no LLM) - {why}"
+        else:
+            summary, mode = run_llm(research, chosen, client=client, manual=manual)
     if research.http:  # a snapshot has no client and is used as saved
         research.collect_all()  # fill anything the agent did not request
     if "market" not in research.facts:
@@ -54,7 +87,6 @@ def evaluate(research: Research, out_dir: Path, use_llm: bool = True, client=Non
                         f"{', '.join(unchecked)}")
     else:
         summary = memo.template_summary(research, result)
-        mode = mode or "DETERMINISTIC TEMPLATE (no LLM) - no API key or --no-llm"
 
     pre, post = checklists.build(result["flags"], memo.missing_items(research))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -103,6 +135,8 @@ def main(argv=None) -> int:
     ev.add_argument("--manual", help="YAML with funding_rounds / top10_holder_pct")
     ev.add_argument("--out", default="output", help="output directory (default: output)")
     ev.add_argument("--no-llm", action="store_true", help="force the deterministic template")
+    ev.add_argument("--backend", choices=BACKENDS, default="auto",
+                    help="auto: API key if set, else the claude CLI, else template")
     ev.add_argument("--narrative-file", help="Markdown narrative to use instead of the LLM or template")
     ev.add_argument("--from-data", help="re-render from a saved data.json without fetching")
     bm = sub.add_parser("benchmark", help="record tool runtime against your own manual timing")
@@ -112,8 +146,12 @@ def main(argv=None) -> int:
                     help="time you spend checking and correcting the tool's output")
     bm.add_argument("--log", default="benchmarks.csv")
     args = parser.parse_args(argv)
-    if not args.coin_id.replace("-", "").replace("_", "").isalnum():
-        parser.error("coin_id must contain only letters, digits, '-' or '_'")
+    if args.command == "evaluate" and args.no_llm and args.backend not in ("auto", "template"):
+        parser.error("--no-llm cannot be combined with --backend " + args.backend)
+    try:
+        args.coin_id = check_coin_id(args.coin_id)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     if args.command == "benchmark":
         if args.manual_minutes <= 0 or args.review_minutes < 0:
@@ -130,7 +168,8 @@ def main(argv=None) -> int:
     else:
         research = Research(args.coin_id, HttpClient(), manual=args.manual)
     out_dir = Path(args.out) / research.coin_id
-    result = evaluate(research, out_dir, use_llm=not args.no_llm, narrative_file=args.narrative_file)
+    result = evaluate(research, out_dir, use_llm=not args.no_llm, narrative_file=args.narrative_file,
+                      backend=args.backend, manual=args.manual)
     print(f"{result['verdict']} (score {result['total']}, coverage {result['coverage_pct']}%)")
     print(f"Wrote {out_dir}/ in {time.monotonic() - start:.1f}s")
     return 0

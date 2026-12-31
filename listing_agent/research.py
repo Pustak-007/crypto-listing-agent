@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,6 +18,14 @@ SOURCES = {
     "dex": "DexScreener /token-pairs/v1/{chain}/{contract}",
     "holders": "GoPlus /token_security/{chain_id}",
 }
+
+
+def check_coin_id(coin_id: str) -> str:
+    """CoinGecko ids are lower-case slugs; anything else is rejected."""
+    coin_id = coin_id.strip().lower()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,99}", coin_id):
+        raise ValueError("coin id must be letters, digits, '-' or '_' and start with a letter or digit")
+    return coin_id
 
 
 class Research:
