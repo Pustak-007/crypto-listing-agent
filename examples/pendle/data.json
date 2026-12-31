@@ -1,12 +1,12 @@
 {
   "coin_id": "pendle",
-  "fetched_at": "2026-12-31 11:59 UTC",
+  "fetched_at": "2026-12-31 12:30 UTC",
   "facts": {
     "market": {
       "id": "pendle",
       "name": "Pendle",
       "symbol": "PENDLE",
-      "rank": 153,
+      "rank": 154,
       "categories": [
         "Decentralized Exchange (DEX)",
         "Exchange-based Tokens",
@@ -37,166 +37,22 @@
         "Base Native",
         "Robinhood Ecosystem"
       ],
-      "price_usd": 1.022,
-      "market_cap_usd": 178235107,
-      "fdv_usd": 299123667,
-      "volume_24h_usd": 30327353,
-      "price_change_7d_pct": 7.03739,
-      "price_change_30d_pct": -16.58472,
+      "price_usd": 1.02,
+      "market_cap_usd": 177911923,
+      "fdv_usd": 298581281,
+      "volume_24h_usd": 30209816,
+      "price_change_7d_pct": 7.05166,
+      "price_change_30d_pct": -16.71834,
       "circulating_supply": 174338863.41287184,
       "total_supply": 292584782.29180825,
       "max_supply": null,
       "platform": "ethereum",
       "contract": "0x808507121b80c02388fad14726482e061b8da827"
     },
-    "narrative": {
-      "trending_ids": [
-        "near",
-        "bittensor",
-        "venice-token",
-        "bitcoin",
-        "zcash",
-        "sui",
-        "magma-finance",
-        "ethereum",
-        "extended-2",
-        "aero",
-        "genlayer",
-        "starknet",
-        "meteora",
-        "enjincoin",
-        "internet-computer"
-      ],
-      "trending_categories": [
-        "Bitcoin Sidechains",
-        "SideChain",
-        "Perpetuals",
-        "Privacy Blockchain",
-        "Decentralized Exchange (DEX)",
-        "Rollup"
-      ],
-      "categories": [
-        {
-          "name": "Exchange-based Tokens",
-          "change_24h_pct": 3.9091925916361356,
-          "percentile": 73,
-          "market_cap_usd": 110593129505.10199,
-          "trending": false
-        },
-        {
-          "name": "Base Native",
-          "change_24h_pct": 0.4726307312690872,
-          "percentile": 37,
-          "market_cap_usd": 101264976283.02432,
-          "trending": false
-        },
-        {
-          "name": "Decentralized Finance (DeFi)",
-          "change_24h_pct": 4.232744396350503,
-          "percentile": 74,
-          "market_cap_usd": 52408031055.7614,
-          "trending": false
-        },
-        {
-          "name": "Decentralized Exchange (DEX)",
-          "change_24h_pct": 8.181492345644333,
-          "percentile": 86,
-          "market_cap_usd": 26869763994.79593,
-          "trending": true
-        },
-        {
-          "name": "Derivatives",
-          "change_24h_pct": 9.974524617764088,
-          "percentile": 89,
-          "market_cap_usd": 18615158459.39329,
-          "trending": false
-        },
-        {
-          "name": "YZi Labs (Prev. Binance Labs) Portfolio",
-          "change_24h_pct": 0.8889815672646063,
-          "percentile": 44,
-          "market_cap_usd": 8107348480.222738,
-          "trending": false
-        },
-        {
-          "name": "Automated Market Maker (AMM)",
-          "change_24h_pct": 3.2250440247866425,
-          "percentile": 69,
-          "market_cap_usd": 6653150926.870036,
-          "trending": false
-        },
-        {
-          "name": "Yield Farming",
-          "change_24h_pct": 2.2098447811871673,
-          "percentile": 61,
-          "market_cap_usd": 6643658125.024935,
-          "trending": false
-        },
-        {
-          "name": "Liquid Staking",
-          "change_24h_pct": -0.9018482635377992,
-          "percentile": 14,
-          "market_cap_usd": 877130908.9429921,
-          "trending": false
-        },
-        {
-          "name": "Restaking",
-          "change_24h_pct": 1.7665232609077874,
-          "percentile": 55,
-          "market_cap_usd": 715817759.5476243,
-          "trending": false
-        },
-        {
-          "name": "Liquid Restaking Governance Tokens",
-          "change_24h_pct": 1.1094736797772287,
-          "percentile": 46,
-          "market_cap_usd": 542136594.4238416,
-          "trending": false
-        },
-        {
-          "name": "BTCfi Protocol",
-          "change_24h_pct": -0.10047494195777903,
-          "percentile": 24,
-          "market_cap_usd": 461536834.20608056,
-          "trending": false
-        },
-        {
-          "name": "LSDFi",
-          "change_24h_pct": 1.6086501317547626,
-          "percentile": 53,
-          "market_cap_usd": 234051900.83049503,
-          "trending": false
-        },
-        {
-          "name": "Fixed Interest",
-          "change_24h_pct": 1.7984767745281487,
-          "percentile": 56,
-          "market_cap_usd": 194609293.38199434,
-          "trending": false
-        },
-        {
-          "name": "LRTfi",
-          "change_24h_pct": 1.999252621748821,
-          "percentile": 58,
-          "market_cap_usd": 181014477.6525269,
-          "trending": false
-        },
-        {
-          "name": "Yield Tokenization Protocol",
-          "change_24h_pct": 2.173419543429356,
-          "percentile": 60,
-          "market_cap_usd": 179652075.07641453,
-          "trending": false
-        }
-      ],
-      "categories_compared": 366,
-      "vs_btc_7d_pct_points": 1.213,
-      "vs_btc_30d_pct_points": 0.08859999999999957
-    },
     "defillama": {
       "match": "protocol:pendle",
-      "tvl_usd": 464250104,
-      "tvl_change_30d_pct": -39.754182771366864,
+      "tvl_usd": 464331668,
+      "tvl_change_30d_pct": -39.74359806718175,
       "raises": [
         {
           "date": "2021-05-04",
@@ -221,18 +77,18 @@
           ]
         }
       ],
-      "dex_volume_24h_usd": 5092540,
+      "dex_volume_24h_usd": 4977698,
       "dex_volume_30d_usd": 928968481
     },
     "dex": {
       "chain": "ethereum",
       "pairs_returned": 11,
-      "liquidity_usd": 521396.3,
-      "volume_24h_usd": 247388.83000000002,
+      "liquidity_usd": 516026.81,
+      "volume_24h_usd": 241779.24,
       "top_pair": {
         "dex": "uniswap",
         "url": "https://dexscreener.com/ethereum/0x57af956d3e2cca3b86f3d8c6772c03ddca3eaacb",
-        "liquidity_usd": 461869.57
+        "liquidity_usd": 461894.14
       }
     },
     "holders": {
@@ -255,6 +111,150 @@
       "is_proxy": false,
       "buy_tax_pct": 0.0,
       "sell_tax_pct": 0.0
+    },
+    "narrative": {
+      "trending_ids": [
+        "starknet",
+        "magma-finance",
+        "near",
+        "zcash",
+        "bittensor",
+        "bitcoin",
+        "pyth-network",
+        "venice-token",
+        "hyperliquid",
+        "aero",
+        "bitway",
+        "qanplatform",
+        "canton-network",
+        "raydium",
+        "genlayer"
+      ],
+      "trending_categories": [
+        "Cybersecurity",
+        "Launchpad",
+        "CoinList Launchpad",
+        "Privacy Blockchain",
+        "Oracle",
+        "Infrastructure"
+      ],
+      "categories": [
+        {
+          "name": "Exchange-based Tokens",
+          "change_24h_pct": 3.6349281464969763,
+          "percentile": 72,
+          "market_cap_usd": 110301223057.33347,
+          "trending": false
+        },
+        {
+          "name": "Base Native",
+          "change_24h_pct": 0.43320615460899864,
+          "percentile": 39,
+          "market_cap_usd": 101225240796.93826,
+          "trending": false
+        },
+        {
+          "name": "Decentralized Finance (DeFi)",
+          "change_24h_pct": 3.9615943437014347,
+          "percentile": 73,
+          "market_cap_usd": 52271697310.90703,
+          "trending": false
+        },
+        {
+          "name": "Decentralized Exchange (DEX)",
+          "change_24h_pct": 7.795581300483696,
+          "percentile": 87,
+          "market_cap_usd": 26773912676.03874,
+          "trending": false
+        },
+        {
+          "name": "Derivatives",
+          "change_24h_pct": 9.135279588103403,
+          "percentile": 88,
+          "market_cap_usd": 18473101203.245186,
+          "trending": false
+        },
+        {
+          "name": "YZi Labs (Prev. Binance Labs) Portfolio",
+          "change_24h_pct": 0.9914939590926302,
+          "percentile": 47,
+          "market_cap_usd": 8115586284.502057,
+          "trending": false
+        },
+        {
+          "name": "Automated Market Maker (AMM)",
+          "change_24h_pct": 4.252453043113193,
+          "percentile": 75,
+          "market_cap_usd": 6719370392.573655,
+          "trending": false
+        },
+        {
+          "name": "Yield Farming",
+          "change_24h_pct": 1.842529119377793,
+          "percentile": 57,
+          "market_cap_usd": 6619782541.550046,
+          "trending": false
+        },
+        {
+          "name": "Liquid Staking",
+          "change_24h_pct": -1.1996597243730973,
+          "percentile": 14,
+          "market_cap_usd": 874494940.1306696,
+          "trending": false
+        },
+        {
+          "name": "Restaking",
+          "change_24h_pct": 1.6149458835778125,
+          "percentile": 55,
+          "market_cap_usd": 714751576.1391544,
+          "trending": false
+        },
+        {
+          "name": "Liquid Restaking Governance Tokens",
+          "change_24h_pct": 1.0556326479975282,
+          "percentile": 47,
+          "market_cap_usd": 541847905.4163035,
+          "trending": false
+        },
+        {
+          "name": "BTCfi Protocol",
+          "change_24h_pct": -0.6960599094524179,
+          "percentile": 17,
+          "market_cap_usd": 458785225.52487314,
+          "trending": false
+        },
+        {
+          "name": "LSDFi",
+          "change_24h_pct": 1.363539734480543,
+          "percentile": 52,
+          "market_cap_usd": 233487297.77434814,
+          "trending": false
+        },
+        {
+          "name": "Fixed Interest",
+          "change_24h_pct": 1.4314374835753976,
+          "percentile": 52,
+          "market_cap_usd": 193907620.23993003,
+          "trending": false
+        },
+        {
+          "name": "LRTfi",
+          "change_24h_pct": 1.6647089239025878,
+          "percentile": 55,
+          "market_cap_usd": 180420774.74626982,
+          "trending": false
+        },
+        {
+          "name": "Yield Tokenization Protocol",
+          "change_24h_pct": 1.7907552171588312,
+          "percentile": 56,
+          "market_cap_usd": 178979234.32605678,
+          "trending": false
+        }
+      ],
+      "categories_compared": 366,
+      "vs_btc_7d_pct_points": 1.4107000000000003,
+      "vs_btc_30d_pct_points": 0.31599999999999895
     }
   },
   "errors": {},
@@ -263,22 +263,22 @@
       "market_size": {
         "score": 2,
         "weight": 10,
-        "basis": "market cap $178,235,107"
+        "basis": "market cap $177,911,923"
       },
       "trading_volume": {
         "score": 3,
         "weight": 15,
-        "basis": "24h volume $30,327,353"
+        "basis": "24h volume $30,209,816"
       },
       "dex_liquidity": {
         "score": 2,
         "weight": 15,
-        "basis": "DEX pool liquidity $521,396"
+        "basis": "DEX pool liquidity $516,027"
       },
       "tvl": {
         "score": 3,
         "weight": 10,
-        "basis": "TVL $464,250,104"
+        "basis": "TVL $464,331,668"
       },
       "dilution": {
         "score": 4,
@@ -296,12 +296,12 @@
         "basis": "$3.7M disclosed funding"
       },
       "narrative": {
-        "score": 4,
+        "score": 3,
         "weight": 10,
-        "basis": "average category percentile 50+; beat BTC over 7d; beat BTC over 30d; on a trending list"
+        "basis": "average category percentile 50+; beat BTC over 7d; beat BTC over 30d"
       }
     },
-    "total": 53,
+    "total": 51,
     "coverage_pct": 100,
     "verdict": "WATCHLIST",
     "flags": [

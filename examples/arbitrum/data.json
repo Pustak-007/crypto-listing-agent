@@ -1,6 +1,6 @@
 {
   "coin_id": "arbitrum",
-  "fetched_at": "2026-12-31 11:59 UTC",
+  "fetched_at": "2026-12-31 12:31 UTC",
   "facts": {
     "market": {
       "id": "arbitrum",
@@ -24,89 +24,22 @@
         "Made in USA",
         "Governance"
       ],
-      "price_usd": 0.099124,
-      "market_cap_usd": 714205055,
-      "fdv_usd": 991239829,
-      "volume_24h_usd": 98129093,
-      "price_change_7d_pct": -11.06,
-      "price_change_30d_pct": -15.36369,
+      "price_usd": 0.0986,
+      "market_cap_usd": 710426344,
+      "fdv_usd": 985995384,
+      "volume_24h_usd": 98682900,
+      "price_change_7d_pct": -11.8898,
+      "price_change_30d_pct": -15.79281,
       "circulating_supply": 7205169062.0,
       "total_supply": 10000000000.0,
       "max_supply": 10000000000.0,
       "platform": "arbitrum-one",
       "contract": "0x912ce59144191c1204e64559fe8253a0e49e6548"
     },
-    "narrative": {
-      "trending_ids": [
-        "near",
-        "bittensor",
-        "venice-token",
-        "bitcoin",
-        "zcash",
-        "sui",
-        "magma-finance",
-        "ethereum",
-        "extended-2",
-        "aero",
-        "genlayer",
-        "starknet",
-        "meteora",
-        "enjincoin",
-        "internet-computer"
-      ],
-      "trending_categories": [
-        "Bitcoin Sidechains",
-        "SideChain",
-        "Perpetuals",
-        "Privacy Blockchain",
-        "Decentralized Exchange (DEX)",
-        "Rollup"
-      ],
-      "categories": [
-        {
-          "name": "Smart Contract Platform",
-          "change_24h_pct": 4.4271882504176725,
-          "percentile": 76,
-          "market_cap_usd": 1518070374294.4253,
-          "trending": false
-        },
-        {
-          "name": "Made in USA",
-          "change_24h_pct": 1.412340285657617,
-          "percentile": 50,
-          "market_cap_usd": 254729245474.057,
-          "trending": false
-        },
-        {
-          "name": "Governance",
-          "change_24h_pct": 5.9819479766317745,
-          "percentile": 82,
-          "market_cap_usd": 32149779857.09338,
-          "trending": false
-        },
-        {
-          "name": "Layer 2 (L2)",
-          "change_24h_pct": 4.584242340073195,
-          "percentile": 77,
-          "market_cap_usd": 6808696399.34836,
-          "trending": false
-        },
-        {
-          "name": "Rollup",
-          "change_24h_pct": 8.634636641071523,
-          "percentile": 87,
-          "market_cap_usd": 1863198888.9246135,
-          "trending": true
-        }
-      ],
-      "categories_compared": 366,
-      "vs_btc_7d_pct_points": -17.4132,
-      "vs_btc_30d_pct_points": 0.6097000000000019
-    },
     "defillama": {
       "match": "chain:Arbitrum",
-      "tvl_usd": 1122156698.457444,
-      "tvl_change_30d_pct": -6.288859367492872,
+      "tvl_usd": 1123100492.0238264,
+      "tvl_change_30d_pct": -6.210030829461832,
       "raises": null,
       "dex_volume_24h_usd": 162998910.79,
       "dex_volume_30d_usd": 4952063582.989993
@@ -114,17 +47,17 @@
     "dex": {
       "chain": "arbitrum",
       "pairs_returned": 30,
-      "liquidity_usd": 2143998.1,
-      "volume_24h_usd": 5186016.36,
+      "liquidity_usd": 2135562.15,
+      "volume_24h_usd": 5150535.24,
       "top_pair": {
         "dex": "uniswap",
         "url": "https://dexscreener.com/arbitrum/0xc6f780497a95e246eb9449f5e4770916dcd6396a",
-        "liquidity_usd": 1156225.35
+        "liquidity_usd": 1150877.91
       }
     },
     "holders": {
       "chain_id": "42161",
-      "holder_count": 2406134,
+      "holder_count": 2406146,
       "top1_pct": 24.580855598219696,
       "top5_pct": 39.79749956036031,
       "top10_pct": 47.55245019880501,
@@ -142,6 +75,73 @@
       "is_proxy": true,
       "buy_tax_pct": 0.0,
       "sell_tax_pct": 0.0
+    },
+    "narrative": {
+      "trending_ids": [
+        "starknet",
+        "magma-finance",
+        "near",
+        "zcash",
+        "bittensor",
+        "bitcoin",
+        "pyth-network",
+        "venice-token",
+        "hyperliquid",
+        "aero",
+        "bitway",
+        "qanplatform",
+        "canton-network",
+        "raydium",
+        "genlayer"
+      ],
+      "trending_categories": [
+        "Cybersecurity",
+        "Launchpad",
+        "CoinList Launchpad",
+        "Privacy Blockchain",
+        "Oracle",
+        "Infrastructure"
+      ],
+      "categories": [
+        {
+          "name": "Smart Contract Platform",
+          "change_24h_pct": 4.009449456413271,
+          "percentile": 73,
+          "market_cap_usd": 1511997656087.6414,
+          "trending": false
+        },
+        {
+          "name": "Made in USA",
+          "change_24h_pct": 1.2683734275081133,
+          "percentile": 49,
+          "market_cap_usd": 254367627065.0311,
+          "trending": false
+        },
+        {
+          "name": "Governance",
+          "change_24h_pct": 5.44908858478111,
+          "percentile": 81,
+          "market_cap_usd": 31988136176.543545,
+          "trending": false
+        },
+        {
+          "name": "Layer 2 (L2)",
+          "change_24h_pct": 4.447159277073009,
+          "percentile": 77,
+          "market_cap_usd": 6799771948.240075,
+          "trending": false
+        },
+        {
+          "name": "Rollup",
+          "change_24h_pct": 8.18877892686443,
+          "percentile": 88,
+          "market_cap_usd": 1855551957.6749253,
+          "trending": false
+        }
+      ],
+      "categories_compared": 366,
+      "vs_btc_7d_pct_points": -16.9147,
+      "vs_btc_30d_pct_points": 1.3632999999999988
     }
   },
   "errors": {},
@@ -150,22 +150,22 @@
       "market_size": {
         "score": 3,
         "weight": 10,
-        "basis": "market cap $714,205,055"
+        "basis": "market cap $710,426,344"
       },
       "trading_volume": {
         "score": 4,
         "weight": 15,
-        "basis": "24h volume $98,129,093"
+        "basis": "24h volume $98,682,900"
       },
       "dex_liquidity": {
         "score": 3,
         "weight": 15,
-        "basis": "DEX pool liquidity $2,143,998"
+        "basis": "DEX pool liquidity $2,135,562"
       },
       "tvl": {
         "score": 4,
         "weight": 10,
-        "basis": "TVL $1,122,156,698"
+        "basis": "TVL $1,123,100,492"
       },
       "dilution": {
         "score": 4,
@@ -183,12 +183,12 @@
         "basis": "not available"
       },
       "narrative": {
-        "score": 3,
+        "score": 2,
         "weight": 10,
-        "basis": "average category percentile 50+; beat BTC over 30d; on a trending list"
+        "basis": "average category percentile 50+; beat BTC over 30d"
       }
     },
-    "total": 69,
+    "total": 67,
     "coverage_pct": 90,
     "verdict": "WATCHLIST",
     "flags": [

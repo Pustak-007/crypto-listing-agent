@@ -46,8 +46,8 @@ It **uses your plan's usage limits**.
 3. Run `./run_live.sh` (macOS). It creates `.venv`, installs requirements and
    evaluates Pendle and Arbitrum into `output/`.
 
-This backend is **untested live**: it has only run against a fake `claude`
-executable, and the real CLI's not-signed-in error. It starts `claude -p` with
+This backend was run live on 2026-12-31 on a Pro plan (see
+[Sample output](#sample-output)). It starts `claude -p` with
 all built-in tools disabled and only this project's MCP tools allowed
 (`mcp_server.py`), and never reads your credentials. `ANTHROPIC_API_KEY` and
 `ANTHROPIC_AUTH_TOKEN` are removed from the CLI's environment so it uses your
@@ -74,7 +74,7 @@ python -m listing_agent evaluate pendle
 python -m listing_agent evaluate arbitrum --no-llm
 python -m listing_agent evaluate <id> --manual my_inputs.yaml --out output
 python -m listing_agent evaluate pendle --from-data examples/pendle/data.json \
-    --narrative-file examples/pendle/narrative.md      # re-render a saved sample
+    --narrative-file my_narrative.md      # render your own narrative
 python -m listing_agent benchmark pendle --manual-minutes <yours> --review-minutes <yours>
 pytest
 ```
@@ -89,15 +89,16 @@ Collected from the live APIs on **2026-12-31**:
 [Arbitrum memo](examples/arbitrum/memo.md), with checklists and raw `data.json`
 beside each.
 
-**The narrative sections in these two samples were written by Claude in an
-interactive session from the tool's collected data, NOT by the automated API
-loop.** They are stored in `narrative.md` and rendered with `--narrative-file`.
-Scores, verdicts and tables come from the code.
+Both were produced end to end by the agent with `./run_live.sh`: Claude
+(`claude-sonnet-5-6`, `claude-code` backend) called the six tools and wrote the
+narrative; scores, verdicts and tables come from the code. The runs took 31s and
+17s. The figures the number check listed were compared with `data.json`
+afterwards and are roundings of, or fields in, the collected data.
 
 | Token | Verdict | Score | Data coverage |
 |---|---|---|---|
-| Pendle | WATCHLIST | 53 | 100% |
-| Arbitrum | WATCHLIST | 69 | 90% (no funding data) |
+| Pendle | WATCHLIST | 51 | 100% |
+| Arbitrum | WATCHLIST | 67 | 90% (no funding data) |
 
 ## Data sources
 
@@ -133,11 +134,11 @@ exchange's criteria.
 
 ## What is and is not verified
 
-- **Run live:** all collectors, the template path and `--narrative-file`.
-- **Not run live:** the automated Claude API agent loop. No `ANTHROPIC_API_KEY`
+- **Run live:** all collectors, the template path, `--narrative-file`, and the
+  Claude agent loop through the `claude-code` backend.
+- **Not run live:** the same loop through the Anthropic API (`api` backend). No `ANTHROPIC_API_KEY`
   was available. It is tested with a scripted fake client and with the real
   `anthropic` SDK against a local stub server.
-- **Not run live:** the `claude-code` backend (see above).
 
 ## Measuring time saved
 
