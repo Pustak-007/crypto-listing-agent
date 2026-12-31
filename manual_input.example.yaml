@@ -1,0 +1,9 @@
+# ILLUSTRATIVE VALUES ONLY - not facts about any real token.
+# Use when no API has the data; the memo labels these as manual input.
+illustrative: true   # remove once you replace these with real, sourced values
+funding_rounds:
+  - date: "2025-01-15"
+    round: Seed
+    amount_usd_m: 3.0
+    lead_investors: [Example Capital]
+top10_holder_pct: 42.0
