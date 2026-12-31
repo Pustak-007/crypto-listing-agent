@@ -1,0 +1,245 @@
+{
+  "fetched_at": "2026-12-31 11:50 UTC",
+  "facts": {
+    "market": {
+      "id": "pendle",
+      "name": "Pendle",
+      "symbol": "PENDLE",
+      "rank": 153,
+      "categories": [
+        "Decentralized Exchange (DEX)",
+        "Exchange-based Tokens",
+        "Decentralized Finance (DeFi)",
+        "Yield Farming",
+        "Automated Market Maker (AMM)",
+        "BNB Chain Ecosystem",
+        "Derivatives",
+        "Arbitrum Ecosystem",
+        "Ethereum Ecosystem",
+        "Optimism Ecosystem",
+        "Fixed Interest",
+        "LSDFi",
+        "Base Ecosystem",
+        "Restaking",
+        "LRTfi",
+        "Liquid Restaking Governance Tokens",
+        "Berachain Ecosystem",
+        "Yield Tokenization Protocol",
+        "YZi Labs (Prev. Binance Labs) Portfolio",
+        "GMCI DeFi Index",
+        "Sonic Ecosystem",
+        "Liquid Staking",
+        "GMCI Index",
+        "BTCfi Protocol",
+        "HyperEVM Ecosystem",
+        "Monad Ecosystem",
+        "Base Native",
+        "Robinhood Ecosystem"
+      ],
+      "price_usd": 1.022,
+      "market_cap_usd": 178235107,
+      "fdv_usd": 299123667,
+      "volume_24h_usd": 30327353,
+      "price_change_7d_pct": 7.03739,
+      "price_change_30d_pct": -16.58472,
+      "circulating_supply": 174338863.41287184,
+      "total_supply": 292584782.29180825,
+      "max_supply": null,
+      "platform": "ethereum",
+      "contract": "0x808507121b80c02388fad14726482e061b8da827"
+    },
+    "narrative": {
+      "trending_ids": [
+        "near",
+        "bittensor",
+        "venice-token",
+        "bitcoin",
+        "zcash",
+        "sui",
+        "magma-finance",
+        "ethereum",
+        "extended-2",
+        "aero",
+        "genlayer",
+        "starknet",
+        "meteora",
+        "enjincoin",
+        "internet-computer"
+      ],
+      "categories": [
+        {
+          "name": "Exchange-based Tokens",
+          "change_24h_pct": 3.9091925916361356
+        },
+        {
+          "name": "Base Native",
+          "change_24h_pct": 0.4726307312690872
+        },
+        {
+          "name": "Decentralized Finance (DeFi)",
+          "change_24h_pct": 4.232744396350503
+        },
+        {
+          "name": "Decentralized Exchange (DEX)",
+          "change_24h_pct": 8.181492345644333
+        },
+        {
+          "name": "Derivatives",
+          "change_24h_pct": 9.974524617764088
+        },
+        {
+          "name": "YZi Labs (Prev. Binance Labs) Portfolio",
+          "change_24h_pct": 0.8889815672646063
+        },
+        {
+          "name": "Automated Market Maker (AMM)",
+          "change_24h_pct": 3.2250440247866425
+        },
+        {
+          "name": "Yield Farming",
+          "change_24h_pct": 2.2098447811871673
+        },
+        {
+          "name": "Liquid Staking",
+          "change_24h_pct": -0.9018482635377992
+        },
+        {
+          "name": "Restaking",
+          "change_24h_pct": 1.7665232609077874
+        },
+        {
+          "name": "Liquid Restaking Governance Tokens",
+          "change_24h_pct": 1.1094736797772287
+        },
+        {
+          "name": "BTCfi Protocol",
+          "change_24h_pct": -0.10047494195777903
+        },
+        {
+          "name": "LSDFi",
+          "change_24h_pct": 1.6086501317547626
+        },
+        {
+          "name": "Fixed Interest",
+          "change_24h_pct": 1.7984767745281487
+        },
+        {
+          "name": "LRTfi",
+          "change_24h_pct": 1.999252621748821
+        },
+        {
+          "name": "Yield Tokenization Protocol",
+          "change_24h_pct": 2.173419543429356
+        }
+      ],
+      "market_median_category_change_24h_pct": 1.412340285657617
+    },
+    "defillama": {
+      "match": "protocol:pendle",
+      "tvl_usd": 464250104,
+      "raises": [
+        {
+          "date": "2021-05-04",
+          "round": "Seed",
+          "amount_usd_m": 3.7,
+          "lead_investors": []
+        },
+        {
+          "date": "2023-08-23",
+          "round": null,
+          "amount_usd_m": null,
+          "lead_investors": [
+            "Binance Labs"
+          ]
+        },
+        {
+          "date": "2023-11-09",
+          "round": "OTC",
+          "amount_usd_m": null,
+          "lead_investors": [
+            "The Spartan Group"
+          ]
+        }
+      ],
+      "dex_volume_24h_usd": 5092540,
+      "dex_volume_30d_usd": 928968481
+    },
+    "dex": {
+      "chain": "ethereum",
+      "pairs_returned": 11,
+      "liquidity_usd": 521396.3,
+      "volume_24h_usd": 247388.83000000002,
+      "top_pair": {
+        "dex": "uniswap",
+        "url": "https://dexscreener.com/ethereum/0x57af956d3e2cca3b86f3d8c6772c03ddca3eaacb",
+        "liquidity_usd": 461869.57
+      }
+    },
+    "holders": {
+      "chain_id": "1",
+      "holder_count": 76638,
+      "top10_pct": 67.57351523592422,
+      "top10_non_contract_pct": 12.028817761382376,
+      "is_honeypot": false,
+      "is_open_source": true,
+      "is_proxy": false,
+      "buy_tax_pct": 0.0,
+      "sell_tax_pct": 0.0
+    }
+  },
+  "errors": {},
+  "score": {
+    "criteria": {
+      "market_size": {
+        "score": 2,
+        "weight": 10,
+        "basis": "market cap $178,235,107"
+      },
+      "trading_volume": {
+        "score": 3,
+        "weight": 15,
+        "basis": "24h volume $30,327,353"
+      },
+      "dex_liquidity": {
+        "score": 2,
+        "weight": 15,
+        "basis": "DEX pool liquidity $521,396"
+      },
+      "tvl": {
+        "score": 3,
+        "weight": 10,
+        "basis": "TVL $464,250,104"
+      },
+      "dilution": {
+        "score": 4,
+        "weight": 15,
+        "basis": "FDV / market cap 1.68x"
+      },
+      "holder_concentration": {
+        "score": 2,
+        "weight": 15,
+        "basis": "top 10 holders 67.6% of supply"
+      },
+      "funding": {
+        "score": 1,
+        "weight": 10,
+        "basis": "$3.7M disclosed funding"
+      },
+      "narrative": {
+        "score": 3,
+        "weight": 10,
+        "basis": "69% of its categories beat the median category (24h); not on trending list"
+      }
+    },
+    "total": 51,
+    "coverage_pct": 100,
+    "verdict": "WATCHLIST",
+    "flags": [
+      {
+        "severity": "medium",
+        "code": "concentration",
+        "text": "top 10 addresses hold 67.6%: identify them"
+      }
+    ]
+  }
+}

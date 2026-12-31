@@ -1,0 +1,165 @@
+{
+  "fetched_at": "2026-12-31 11:50 UTC",
+  "facts": {
+    "market": {
+      "id": "arbitrum",
+      "name": "Arbitrum",
+      "symbol": "ARB",
+      "rank": 75,
+      "categories": [
+        "Smart Contract Platform",
+        "Arbitrum Ecosystem",
+        "Ethereum Ecosystem",
+        "Arbitrum Nova Ecosystem",
+        "Layer 2 (L2)",
+        "eGirl Capital Portfolio",
+        "Rollup",
+        "Alameda Research Portfolio",
+        "Pantera Capital Portfolio",
+        "GMCI Layer 2 Index",
+        "GMCI 30 Index",
+        "GMCI Index",
+        "Polychain Capital Portfolio",
+        "Made in USA",
+        "Governance"
+      ],
+      "price_usd": 0.099129,
+      "market_cap_usd": 714081766,
+      "fdv_usd": 991068718,
+      "volume_24h_usd": 99774924,
+      "price_change_7d_pct": -11.05518,
+      "price_change_30d_pct": -15.35911,
+      "circulating_supply": 7205169062.0,
+      "total_supply": 10000000000.0,
+      "max_supply": 10000000000.0,
+      "platform": "arbitrum-one",
+      "contract": "0x912ce59144191c1204e64559fe8253a0e49e6548"
+    },
+    "narrative": {
+      "trending_ids": [
+        "near",
+        "bittensor",
+        "venice-token",
+        "bitcoin",
+        "zcash",
+        "sui",
+        "magma-finance",
+        "ethereum",
+        "extended-2",
+        "aero",
+        "genlayer",
+        "starknet",
+        "meteora",
+        "enjincoin",
+        "internet-computer"
+      ],
+      "categories": [
+        {
+          "name": "Smart Contract Platform",
+          "change_24h_pct": 4.4271882504176725
+        },
+        {
+          "name": "Made in USA",
+          "change_24h_pct": 1.412340285657617
+        },
+        {
+          "name": "Governance",
+          "change_24h_pct": 5.9819479766317745
+        },
+        {
+          "name": "Layer 2 (L2)",
+          "change_24h_pct": 4.584242340073195
+        },
+        {
+          "name": "Rollup",
+          "change_24h_pct": 8.634636641071523
+        }
+      ],
+      "market_median_category_change_24h_pct": 1.412340285657617
+    },
+    "defillama": {
+      "match": "chain:Arbitrum",
+      "tvl_usd": 1122156698.457444,
+      "raises": null,
+      "dex_volume_24h_usd": 162998910.79,
+      "dex_volume_30d_usd": 4952063582.989993
+    },
+    "dex": {
+      "chain": "arbitrum",
+      "pairs_returned": 30,
+      "liquidity_usd": 2142884.54,
+      "volume_24h_usd": 5192358.14,
+      "top_pair": {
+        "dex": "uniswap",
+        "url": "https://dexscreener.com/arbitrum/0xc6f780497a95e246eb9449f5e4770916dcd6396a",
+        "liquidity_usd": 1156403.12
+      }
+    },
+    "holders": {
+      "chain_id": "42161",
+      "holder_count": 2406134,
+      "top10_pct": 47.55245019880501,
+      "top10_non_contract_pct": 15.352678531901631,
+      "is_honeypot": false,
+      "is_open_source": true,
+      "is_proxy": true,
+      "buy_tax_pct": 0.0,
+      "sell_tax_pct": 0.0
+    }
+  },
+  "errors": {},
+  "score": {
+    "criteria": {
+      "market_size": {
+        "score": 3,
+        "weight": 10,
+        "basis": "market cap $714,081,766"
+      },
+      "trading_volume": {
+        "score": 4,
+        "weight": 15,
+        "basis": "24h volume $99,774,924"
+      },
+      "dex_liquidity": {
+        "score": 3,
+        "weight": 15,
+        "basis": "DEX pool liquidity $2,142,885"
+      },
+      "tvl": {
+        "score": 4,
+        "weight": 10,
+        "basis": "TVL $1,122,156,698"
+      },
+      "dilution": {
+        "score": 4,
+        "weight": 15,
+        "basis": "FDV / market cap 1.39x"
+      },
+      "holder_concentration": {
+        "score": 3,
+        "weight": 15,
+        "basis": "top 10 holders 47.6% of supply"
+      },
+      "funding": {
+        "score": null,
+        "weight": 10,
+        "basis": "not available"
+      },
+      "narrative": {
+        "score": 3,
+        "weight": 10,
+        "basis": "80% of its categories beat the median category (24h); not on trending list"
+      }
+    },
+    "total": 69,
+    "coverage_pct": 90,
+    "verdict": "WATCHLIST",
+    "flags": [
+      {
+        "severity": "medium",
+        "code": "upgradeable",
+        "text": "proxy contract: confirm who can upgrade it"
+      }
+    ]
+  }
+}
