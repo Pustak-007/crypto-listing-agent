@@ -32,7 +32,7 @@ table and do not change the verdict. Stay under 350 words."""
 
 _DESCRIPTIONS = {
     "market": "CoinGecko: price, market cap, FDV, volume, supply, categories, contract.",
-    "narrative": "CoinGecko: trending list and 24h change of the token's categories.",
+    "narrative": "CoinGecko: trending lists, category momentum percentile, 7d/30d strength vs bitcoin.",
     "defillama": "DefiLlama: TVL, funding rounds and DEX volume of the protocol or chain.",
     "dex": "DexScreener: on-chain pool liquidity and 24h volume for the token contract.",
     "holders": "GoPlus: holder concentration and contract security flags (EVM only).",

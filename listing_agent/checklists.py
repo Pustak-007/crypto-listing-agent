@@ -8,6 +8,8 @@ FLAG_ACTIONS = {
     "upgradeable": "Record the proxy admin and upgrade process; monitor upgrade events",
     "dilution": "Get the full unlock schedule from the project and model sell pressure",
     "concentration": "Label the top 10 addresses (treasury, vesting, exchange, team)",
+    "whale": "Identify the largest non-contract holder and ask about its lock-up",
+    "owner_holding": "Ask why the contract creator or owner holds this balance",
     "thin_liquidity": "Require a market-maker commitment before setting a launch date",
 }
 

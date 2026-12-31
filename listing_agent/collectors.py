@@ -5,6 +5,7 @@ A value that a source does not provide is ``None``; collectors never estimate.
 from __future__ import annotations
 
 import os
+from bisect import bisect_left
 from datetime import datetime, timezone
 
 from .http import FetchError, HttpClient
@@ -67,31 +68,62 @@ def coingecko(http: HttpClient, coin_id: str) -> dict:
     }
 
 
-def narrative(http: HttpClient, categories: list[str]) -> dict:
-    """Narrative signals: CoinGecko trending coins and category 24h change."""
-    trending = http.get_json(f"{COINGECKO}/search/trending", headers=_coingecko_headers())
-    all_categories = http.get_json(f"{COINGECKO}/coins/categories", headers=_coingecko_headers())
-    wanted = {c.lower() for c in categories}
-    matched = [{"name": c["name"], "change_24h_pct": c.get("market_cap_change_24h")}
-               for c in all_categories
-               if c.get("name", "").lower() in wanted and c.get("market_cap_change_24h") is not None]
+def narrative(http: HttpClient, coin_id: str, categories: list[str]) -> dict:
+    """Narrative signals: trending lists, category momentum and strength against bitcoin."""
+    headers = _coingecko_headers()
+    trending = http.get_json(f"{COINGECKO}/search/trending", headers=headers)
+    all_categories = http.get_json(f"{COINGECKO}/coins/categories", headers=headers)
+    markets = http.get_json(f"{COINGECKO}/coins/markets", {
+        "vs_currency": "usd", "ids": f"bitcoin,{coin_id}", "price_change_percentage": "7d,30d"}, headers)
     changes = sorted(c["market_cap_change_24h"] for c in all_categories
                      if c.get("market_cap_change_24h") is not None)
+    wanted = {c.lower() for c in categories}
+    trending_categories = [c.get("name", "") for c in trending.get("categories", [])]
+    matched = [{"name": c["name"], "change_24h_pct": c["market_cap_change_24h"],
+                "percentile": round(100 * bisect_left(changes, c["market_cap_change_24h"]) / len(changes)),
+                "market_cap_usd": c.get("market_cap"),
+                "trending": c["name"] in trending_categories}
+               for c in all_categories
+               if c.get("name", "").lower() in wanted and c.get("market_cap_change_24h") is not None]
+    by_id = {m["id"]: m for m in markets}
+
+    def versus_btc(days):
+        key = f"price_change_percentage_{days}_in_currency"
+        token, btc = by_id.get(coin_id, {}).get(key), by_id.get("bitcoin", {}).get(key)
+        return token - btc if token is not None and btc is not None else None
+
     return {
         "trending_ids": [c["item"]["id"] for c in trending.get("coins", [])],
+        "trending_categories": trending_categories,
         "categories": matched,
-        "market_median_category_change_24h_pct": changes[len(changes) // 2] if changes else None,
+        "categories_compared": len(changes),
+        "vs_btc_7d_pct_points": versus_btc("7d"),
+        "vs_btc_30d_pct_points": versus_btc("30d"),
     }
+
+
+def _change_30d(series: list[dict], key: str) -> float | None:
+    """% change between the latest point and the point 30 days before it."""
+    if not series:
+        return None
+    latest = series[-1]
+    past = [p for p in series if p["date"] <= latest["date"] - 30 * 86400]
+    return 100 * (latest[key] / past[-1][key] - 1) if past and past[-1][key] else None
 
 
 def defillama(http: HttpClient, coin_id: str) -> dict:
     """TVL, funding rounds and DEX volume for the protocol or chain behind a coin."""
-    out = {"match": None, "tvl_usd": None, "raises": None, "dex_volume_24h_usd": None,
+    out = {"match": None, "tvl_usd": None, "tvl_change_30d_pct": None, "raises": None, "dex_volume_24h_usd": None,
            "dex_volume_30d_usd": None}
 
     for chain in http.get_json(f"{LLAMA}/v2/chains"):
         if chain.get("gecko_id") == coin_id:
             out.update(match=f"chain:{chain['name']}", tvl_usd=chain.get("tvl"))
+            try:
+                history = http.get_json(f"{LLAMA}/v2/historicalChainTvl/{chain['name']}")
+                out["tvl_change_30d_pct"] = _change_30d(history, "tvl")
+            except FetchError:
+                pass
             try:
                 v = http.get_json(f"{LLAMA}/overview/dexs/{chain['name']}", {
                     "excludeTotalDataChart": "true", "excludeTotalDataChartBreakdown": "true"})
@@ -123,7 +155,8 @@ def defillama(http: HttpClient, coin_id: str) -> dict:
             "lead_investors": r.get("leadInvestors") or [],
         } for r in d.get("raises") or [] if r.get("date")]
         out.update(match=f"protocol:{slug}", tvl_usd=tvl if current else None,
-                   raises=raises or None)
+                   raises=raises or None,
+                   tvl_change_30d_pct=_change_30d(d.get("tvl") or [], "totalLiquidityUSD"))
         try:
             v = http.get_json(f"{LLAMA}/summary/dexs/{slug}", {"excludeTotalDataChart": "true"})
             out.update(dex_volume_24h_usd=v.get("total24h"), dex_volume_30d_usd=v.get("total30d"))
@@ -159,19 +192,33 @@ def holders(http: HttpClient, platform: str, contract: str) -> dict:
     info = next(iter((d.get("result") or {}).values()), None)
     if not info:
         raise FetchError("GoPlus returned no data for this contract")
-    top = [h for h in info.get("holders") or [] if h.get("address", "").lower() not in BURN_ADDRESSES][:10]
+    ranked = [h for h in info.get("holders") or [] if h.get("address", "").lower() not in BURN_ADDRESSES]
+    top = ranked[:10]
     pct = lambda rows: 100 * sum(float(h.get("percent") or 0) for h in rows) if top else None
     flag = lambda key: {"1": True, "0": False}.get(info.get(key))
-    tax = lambda key: float(info[key]) * 100 if info.get(key) not in (None, "") else None
+    share = lambda key: float(info[key]) * 100 if info.get(key) not in (None, "") else None
+    wallets = [h for h in top if not h.get("is_contract")]
+    lp = info.get("lp_holders") or []
     count = info.get("holder_count")
     return {
         "chain_id": chain_id,
         "holder_count": int(count) if count else None,
+        "top1_pct": pct(top[:1]),
+        "top5_pct": pct(top[:5]),
         "top10_pct": pct(top),
-        "top10_non_contract_pct": pct([h for h in top if not h.get("is_contract")]),
+        "top10_non_contract_pct": pct(wallets),
+        "top10_contract_pct": pct([h for h in top if h.get("is_contract")]),
+        "largest_non_contract_pct": max((float(h.get("percent") or 0) * 100 for h in wallets), default=None),
+        "top10_locked_pct": pct([h for h in top if h.get("is_locked")]),
+        # Herfindahl index over the returned holders only, so a lower bound (0-10000)
+        "hhi_lower_bound": sum((float(h.get("percent") or 0) * 100) ** 2 for h in ranked) if top else None,
+        "labelled": [{"tag": h["tag"], "pct": float(h.get("percent") or 0) * 100} for h in top if h.get("tag")],
+        "creator_pct": share("creator_percent"),
+        "owner_pct": share("owner_percent"),
+        "lp_locked_pct": 100 * sum(float(h.get("percent") or 0) for h in lp if h.get("is_locked")) if lp else None,
         "is_honeypot": flag("is_honeypot"),
         "is_open_source": flag("is_open_source"),
         "is_proxy": flag("is_proxy"),
-        "buy_tax_pct": tax("buy_tax"),
-        "sell_tax_pct": tax("sell_tax"),
+        "buy_tax_pct": share("buy_tax"),
+        "sell_tax_pct": share("sell_tax"),
     }

@@ -64,15 +64,18 @@ def score(research: Research) -> dict:
     put("funding", raised or None, _at_least,
         [1, 5, 15, 50, 150], lambda v: f"${v:,.1f}M disclosed funding")
 
-    if story:
-        base = story.get("market_median_category_change_24h_pct")
-        changes = [c["change_24h_pct"] for c in story["categories"]]
-        trending = research.coin_id in story["trending_ids"]
-        if changes and base is not None:
-            ahead = sum(c > base for c in changes) / len(changes)
-            points = min(5, round(4 * ahead) + (1 if trending else 0))
-            rows["narrative"] = (points, f"{ahead:.0%} of its categories beat the median category (24h); "
-                                         f"{'on' if trending else 'not on'} trending list")
+    if story and story.get("categories"):
+        percentile = sum(c["percentile"] for c in story["categories"]) / len(story["categories"])
+        signals = {
+            "average category percentile 50+": percentile >= 50,
+            "average category percentile 75+": percentile >= 75,
+            "beat BTC over 7d": (story.get("vs_btc_7d_pct_points") or 0) > 0,
+            "beat BTC over 30d": (story.get("vs_btc_30d_pct_points") or 0) > 0,
+            "on a trending list": research.coin_id in story["trending_ids"]
+                                  or any(c["trending"] for c in story["categories"]),
+        }
+        met = [name for name, ok in signals.items() if ok]
+        rows["narrative"] = (len(met), "; ".join(met) or "no signal met")
     rows.setdefault("narrative", (None, "not available"))
 
     scored = {k: v[0] for k, v in rows.items() if v[0] is not None}
@@ -120,6 +123,12 @@ def risk_flags(research: Research) -> list[dict]:
     top10 = research.top10_pct()[0]
     if top10 is not None and top10 > 60:
         add("medium", "concentration", f"top 10 addresses hold {top10:.1f}%: identify them")
+    whale = held.get("largest_non_contract_pct")
+    if whale is not None and whale > 10:
+        add("medium", "whale", f"one non-contract address holds {whale:.1f}%")
+    insider = max(held.get("creator_pct") or 0, held.get("owner_pct") or 0)
+    if insider > 5:
+        add("medium", "owner_holding", f"contract creator or owner holds {insider:.1f}%")
     liquidity = dex.get("liquidity_usd")
     if liquidity is not None and liquidity < 500_000:
         add("medium", "thin_liquidity", f"only ${liquidity:,.0f} of DEX liquidity on {dex['chain']}")
