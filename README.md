@@ -2,8 +2,8 @@
 
 Give it a CoinGecko token id; it gathers public data and writes a listing
 evaluation memo plus pre-launch and post-launch checklists. Claude can drive the
-research as a tool-using agent. Without an API key a deterministic template is
-used, and the memo says so.
+research as a tool-using agent, through an API key or your own Claude Code
+sign-in. Without either, a deterministic template is used, and the memo says so.
 
 ## Features
 
@@ -20,7 +20,8 @@ run live.
 ## Architecture
 
 ```
-cli.py ──> agent.py      Claude tool loop: picks collectors, writes narrative text
+cli.py ──> agent.py      API tool loop: picks collectors, writes narrative text
+   │   └───> claude_code.py ──> `claude -p` ──> mcp_server.py (same tools)
    │          │
    │          v
    ├────> research.py ──> collectors.py ──> http.py (cache, pacing, retry)
@@ -34,6 +35,28 @@ verdict and data tables come from code. The model's prose is not fact-checked
 automatically, so read it against the tables. As a partial guard, numbers in a
 narrative that do not appear in the scorecard or data tables are listed in the
 memo and on screen.
+
+## Run with a Claude Pro plan (no API key)
+
+The `claude-code` backend runs the agent loop through your own Claude Code CLI.
+It **uses your plan's usage limits**.
+
+1. Install [Claude Code](https://code.claude.com/docs/en/setup).
+2. Run `claude` once in a terminal and sign in with your Pro account.
+3. Run `./run_live.sh` (macOS). It creates `.venv`, installs requirements and
+   evaluates Pendle and Arbitrum into `output/`.
+
+This backend is **untested live**: it has only run against a fake `claude`
+executable, and the real CLI's not-signed-in error. It starts `claude -p` with
+all built-in tools disabled and only this project's MCP tools allowed
+(`mcp_server.py`), and never reads your credentials. `ANTHROPIC_API_KEY` and
+`ANTHROPIC_AUTH_TOKEN` are removed from the CLI's environment so it uses your
+sign-in. It does not use `--bare`, which would skip that sign-in.
+
+`--backend auto|api|claude-code|template` (default `auto`: API if
+`ANTHROPIC_API_KEY` is set, else `claude` if on PATH, else template). If an LLM
+backend fails, the reason is printed and written into the memo, and the
+template is used.
 
 ## Setup
 
@@ -114,6 +137,7 @@ exchange's criteria.
 - **Not run live:** the automated Claude API agent loop. No `ANTHROPIC_API_KEY`
   was available. It is tested with a scripted fake client and with the real
   `anthropic` SDK against a local stub server.
+- **Not run live:** the `claude-code` backend (see above).
 
 ## Measuring time saved
 
