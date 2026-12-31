@@ -19,7 +19,9 @@ cli.py ──> agent.py      Claude tool loop: picks collectors, writes narrativ
 
 The model only writes the summary, narrative, risks and open questions. Scores,
 verdict and data tables come from code. The model's prose is not fact-checked
-automatically, so read it against the tables.
+automatically, so read it against the tables. As a partial guard, numbers in a
+narrative that do not appear in the scorecard or data tables are listed in the
+memo and on screen.
 
 ## Setup
 
@@ -36,6 +38,9 @@ set -a; . ./.env; set +a          # the program reads environment variables
 python -m listing_agent evaluate pendle
 python -m listing_agent evaluate arbitrum --no-llm
 python -m listing_agent evaluate <id> --manual my_inputs.yaml --out output
+python -m listing_agent evaluate pendle --from-data examples/pendle/data.json \
+    --narrative-file examples/pendle/narrative.md      # re-render a saved sample
+python -m listing_agent benchmark pendle --manual-minutes <yours> --review-minutes <yours>
 pytest
 ```
 
@@ -44,14 +49,19 @@ the memo labels them so).
 
 ## Sample output
 
-Real API responses fetched **2026-12-31**, template mode (no LLM):
+Collected from the live APIs on **2026-12-31**:
 [Pendle memo](examples/pendle/memo.md),
 [Arbitrum memo](examples/arbitrum/memo.md), with checklists and raw `data.json`
 beside each.
 
+**The narrative sections in these two samples were written by Claude in an
+interactive session from the tool's collected data, NOT by the automated API
+loop.** They are stored in `narrative.md` and rendered with `--narrative-file`.
+Scores, verdicts and tables come from the code.
+
 | Token | Verdict | Score | Data coverage |
 |---|---|---|---|
-| Pendle | WATCHLIST | 51 | 100% |
+| Pendle | WATCHLIST | 53 | 100% |
 | Arbitrum | WATCHLIST | 69 | 90% (no funding data) |
 
 ## Data sources
@@ -59,11 +69,11 @@ beside each.
 | Data | Source (all free, no key) |
 |---|---|
 | Price, market cap, FDV, volume, supply, categories, contract | CoinGecko |
-| Narrative signals: trending list, category 24h change | CoinGecko |
-| TVL, protocol/chain DEX volume | DefiLlama |
+| Narrative signals: trending coins and categories, category momentum percentile, 7d/30d price change against bitcoin | CoinGecko |
+| TVL, 30d TVL change, protocol/chain DEX volume | DefiLlama |
 | Funding rounds | DefiLlama `/protocol/{slug}` `raises` field (the `/raises` endpoint is paid) |
 | Token pool liquidity and 24h volume | DexScreener |
-| Holder concentration, contract flags | GoPlus |
+| Top 1/5/10 shares, contract vs non-contract, locked share, HHI, creator/owner holding, labels, contract flags | GoPlus |
 
 ## Scoring rubric
 
@@ -79,7 +89,7 @@ mean of criteria that have data, out of 100.
 | FDV / market cap | 15 | ≤ 10x, 5x, 3x, 2x, 1.25x |
 | Top-10 holder share | 15 | ≤ 90%, 75%, 60%, 40%, 25% |
 | Disclosed funding | 10 | ≥ $1M, 5M, 15M, 50M, 150M |
-| Narrative | 10 | 4 × share of the token's categories beating the median category, +1 if trending |
+| Narrative | 10 | one point each: average category percentile ≥50; ≥75; beat BTC 7d; beat BTC 30d; coin or category trending |
 
 Verdict: coverage under 60% is INSUFFICIENT DATA; otherwise any high-severity
 flag means ESCALATE; then ≥70 PROCEED to due diligence, ≥45 WATCHLIST, else
@@ -88,17 +98,18 @@ exchange's criteria.
 
 ## What is and is not verified
 
-- **Run live:** all collectors and the template path, on the dates above.
-- **Not run live:** the Claude agent loop. No `ANTHROPIC_API_KEY` was available.
-  It is tested with a scripted fake client and with the real `anthropic` SDK
-  against a local stub server.
+- **Run live:** all collectors, the template path and `--narrative-file`.
+- **Not run live:** the automated Claude API agent loop. No `ANTHROPIC_API_KEY`
+  was available. It is tested with a scripted fake client and with the real
+  `anthropic` SDK against a local stub server.
 
-## Runtime, and measuring time saved
+## Measuring time saved
 
-A cold-cache run for Pendle took about 10 seconds in template mode, mostly
-CoinGecko rate-limit pacing. No time saving has been measured. To measure one:
-pick 3-5 tokens, time yourself producing the same memo by hand, then time the
-tool **plus your review and corrections**, and compare.
+No time saving has been measured. `benchmark` times one cold-cache template run,
+takes the minutes **you** spent producing the same memo by hand and checking the
+tool's output, and appends the result to `benchmarks.csv`:
+saving = 1 - (tool time + review time) / manual time. Use several tokens.
+It times the template path, not the LLM loop.
 
 ## Limitations
 
@@ -111,6 +122,7 @@ tool **plus your review and corrections**, and compare.
 - TVL excludes DefiLlama's staking, pool2 and borrowed buckets.
 - Responses are cached for 15 minutes, so data can be that much older than the
   memo's timestamp.
-- Narrative signals are a rough 24h proxy, not sentiment analysis.
+- Narrative signals are price and category momentum (mostly 24h), not sentiment
+  or social analysis.
 
 MIT licence.

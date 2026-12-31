@@ -1,5 +1,6 @@
 {
-  "fetched_at": "2026-12-31 11:50 UTC",
+  "coin_id": "pendle",
+  "fetched_at": "2026-12-31 11:59 UTC",
   "facts": {
     "market": {
       "id": "pendle",
@@ -66,77 +67,136 @@
         "enjincoin",
         "internet-computer"
       ],
+      "trending_categories": [
+        "Bitcoin Sidechains",
+        "SideChain",
+        "Perpetuals",
+        "Privacy Blockchain",
+        "Decentralized Exchange (DEX)",
+        "Rollup"
+      ],
       "categories": [
         {
           "name": "Exchange-based Tokens",
-          "change_24h_pct": 3.9091925916361356
+          "change_24h_pct": 3.9091925916361356,
+          "percentile": 73,
+          "market_cap_usd": 110593129505.10199,
+          "trending": false
         },
         {
           "name": "Base Native",
-          "change_24h_pct": 0.4726307312690872
+          "change_24h_pct": 0.4726307312690872,
+          "percentile": 37,
+          "market_cap_usd": 101264976283.02432,
+          "trending": false
         },
         {
           "name": "Decentralized Finance (DeFi)",
-          "change_24h_pct": 4.232744396350503
+          "change_24h_pct": 4.232744396350503,
+          "percentile": 74,
+          "market_cap_usd": 52408031055.7614,
+          "trending": false
         },
         {
           "name": "Decentralized Exchange (DEX)",
-          "change_24h_pct": 8.181492345644333
+          "change_24h_pct": 8.181492345644333,
+          "percentile": 86,
+          "market_cap_usd": 26869763994.79593,
+          "trending": true
         },
         {
           "name": "Derivatives",
-          "change_24h_pct": 9.974524617764088
+          "change_24h_pct": 9.974524617764088,
+          "percentile": 89,
+          "market_cap_usd": 18615158459.39329,
+          "trending": false
         },
         {
           "name": "YZi Labs (Prev. Binance Labs) Portfolio",
-          "change_24h_pct": 0.8889815672646063
+          "change_24h_pct": 0.8889815672646063,
+          "percentile": 44,
+          "market_cap_usd": 8107348480.222738,
+          "trending": false
         },
         {
           "name": "Automated Market Maker (AMM)",
-          "change_24h_pct": 3.2250440247866425
+          "change_24h_pct": 3.2250440247866425,
+          "percentile": 69,
+          "market_cap_usd": 6653150926.870036,
+          "trending": false
         },
         {
           "name": "Yield Farming",
-          "change_24h_pct": 2.2098447811871673
+          "change_24h_pct": 2.2098447811871673,
+          "percentile": 61,
+          "market_cap_usd": 6643658125.024935,
+          "trending": false
         },
         {
           "name": "Liquid Staking",
-          "change_24h_pct": -0.9018482635377992
+          "change_24h_pct": -0.9018482635377992,
+          "percentile": 14,
+          "market_cap_usd": 877130908.9429921,
+          "trending": false
         },
         {
           "name": "Restaking",
-          "change_24h_pct": 1.7665232609077874
+          "change_24h_pct": 1.7665232609077874,
+          "percentile": 55,
+          "market_cap_usd": 715817759.5476243,
+          "trending": false
         },
         {
           "name": "Liquid Restaking Governance Tokens",
-          "change_24h_pct": 1.1094736797772287
+          "change_24h_pct": 1.1094736797772287,
+          "percentile": 46,
+          "market_cap_usd": 542136594.4238416,
+          "trending": false
         },
         {
           "name": "BTCfi Protocol",
-          "change_24h_pct": -0.10047494195777903
+          "change_24h_pct": -0.10047494195777903,
+          "percentile": 24,
+          "market_cap_usd": 461536834.20608056,
+          "trending": false
         },
         {
           "name": "LSDFi",
-          "change_24h_pct": 1.6086501317547626
+          "change_24h_pct": 1.6086501317547626,
+          "percentile": 53,
+          "market_cap_usd": 234051900.83049503,
+          "trending": false
         },
         {
           "name": "Fixed Interest",
-          "change_24h_pct": 1.7984767745281487
+          "change_24h_pct": 1.7984767745281487,
+          "percentile": 56,
+          "market_cap_usd": 194609293.38199434,
+          "trending": false
         },
         {
           "name": "LRTfi",
-          "change_24h_pct": 1.999252621748821
+          "change_24h_pct": 1.999252621748821,
+          "percentile": 58,
+          "market_cap_usd": 181014477.6525269,
+          "trending": false
         },
         {
           "name": "Yield Tokenization Protocol",
-          "change_24h_pct": 2.173419543429356
+          "change_24h_pct": 2.173419543429356,
+          "percentile": 60,
+          "market_cap_usd": 179652075.07641453,
+          "trending": false
         }
       ],
-      "market_median_category_change_24h_pct": 1.412340285657617
+      "categories_compared": 366,
+      "vs_btc_7d_pct_points": 1.213,
+      "vs_btc_30d_pct_points": 0.08859999999999957
     },
     "defillama": {
       "match": "protocol:pendle",
       "tvl_usd": 464250104,
+      "tvl_change_30d_pct": -39.754182771366864,
       "raises": [
         {
           "date": "2021-05-04",
@@ -178,8 +238,18 @@
     "holders": {
       "chain_id": "1",
       "holder_count": 76638,
+      "top1_pct": 21.519042441755758,
+      "top5_pct": 55.00788669951696,
       "top10_pct": 67.57351523592422,
       "top10_non_contract_pct": 12.028817761382376,
+      "top10_contract_pct": 55.54469747454185,
+      "largest_non_contract_pct": 7.519188054715159,
+      "top10_locked_pct": 0,
+      "hhi_lower_bound": 802.6813343837285,
+      "labelled": [],
+      "creator_pct": 0.0,
+      "owner_pct": 10.5299,
+      "lp_locked_pct": 0,
       "is_honeypot": false,
       "is_open_source": true,
       "is_proxy": false,
@@ -226,12 +296,12 @@
         "basis": "$3.7M disclosed funding"
       },
       "narrative": {
-        "score": 3,
+        "score": 4,
         "weight": 10,
-        "basis": "69% of its categories beat the median category (24h); not on trending list"
+        "basis": "average category percentile 50+; beat BTC over 7d; beat BTC over 30d; on a trending list"
       }
     },
-    "total": 51,
+    "total": 53,
     "coverage_pct": 100,
     "verdict": "WATCHLIST",
     "flags": [
@@ -239,6 +309,11 @@
         "severity": "medium",
         "code": "concentration",
         "text": "top 10 addresses hold 67.6%: identify them"
+      },
+      {
+        "severity": "medium",
+        "code": "owner_holding",
+        "text": "contract creator or owner holds 10.5%"
       }
     ]
   }
