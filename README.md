@@ -1,9 +1,21 @@
-# Crypto listing evaluation and brief-generation agent
+# Autonomous Crypto Listing Evaluation & Brief-Generation Agent
 
 Give it a CoinGecko token id; it gathers public data and writes a listing
 evaluation memo plus pre-launch and post-launch checklists. Claude can drive the
 research as a tool-using agent. Without an API key a deterministic template is
 used, and the memo says so.
+
+## Features
+
+- **AI agent workflow:** Python API collectors (CoinGecko, DefiLlama,
+  DexScreener, GoPlus) plus LLM synthesis with Claude
+- **Project research:** TVL, DEX volume, liquidity, funding rounds, holder
+  concentration and narrative trends
+- **Standardized output:** token-listing evaluation memos and pre-/post-launch
+  operational checklists
+
+[What is and is not verified](#what-is-and-is-not-verified) states what has been
+run live.
 
 ## Architecture
 
