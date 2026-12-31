@@ -1,6 +1,7 @@
 """Run collectors, keep their results, and merge optional manual input."""
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -11,8 +12,8 @@ from .http import FetchError, HttpClient
 
 SOURCES = {
     "market": "CoinGecko /coins/{id}",
-    "narrative": "CoinGecko /search/trending and /coins/categories",
-    "defillama": "DefiLlama /v2/chains, /protocols, /protocol/{slug}, dexs volume",
+    "narrative": "CoinGecko /search/trending, /coins/categories and /coins/markets",
+    "defillama": "DefiLlama /v2/chains, TVL history, /protocols, /protocol/{slug}, dexs volume",
     "dex": "DexScreener /token-pairs/v1/{chain}/{contract}",
     "holders": "GoPlus /token_security/{chain_id}",
 }
@@ -45,7 +46,7 @@ class Research:
                 if "error" in market:
                     raise FetchError("needs market data, which failed")
                 if name == "narrative":
-                    result = collectors.narrative(self.http, market["categories"])
+                    result = collectors.narrative(self.http, self.coin_id, market["categories"])
                 elif not market.get("contract"):
                     raise FetchError("no token contract on a supported chain (native coin?)")
                 else:
@@ -57,6 +58,15 @@ class Research:
         self.errors.pop(name, None)
         self.facts[name] = result
         return result
+
+    @classmethod
+    def from_snapshot(cls, path: str | Path, manual: str | Path | None = None) -> "Research":
+        """Rebuild from a saved data.json so a memo can be re-rendered offline."""
+        saved = json.loads(Path(path).read_text())
+        research = cls(saved["coin_id"], http=None, manual=manual)
+        research.facts, research.errors = saved["facts"], saved["errors"]
+        research.fetched_at = saved["fetched_at"]
+        return research
 
     def collect_all(self) -> None:
         for name in SOURCES:
